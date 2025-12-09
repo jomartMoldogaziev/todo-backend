@@ -1,13 +1,13 @@
 import { Request, Response } from "express";
 
-let todos: any[] = []; // временное хранилище в памяти
+let todos: any[] = []; 
 
-// Получить все задачи
+
 export const getAllTodos = (req: Request, res: Response) => {
   res.json(todos);
 };
 
-// Создать новую задачу
+
 export const createTodo = (req: Request, res: Response) => {
   const { title } = req.body;
 
@@ -26,7 +26,7 @@ export const createTodo = (req: Request, res: Response) => {
   res.status(201).json(newTodo);
 };
 
-// Обновить задачу
+
 export const updateTodo = (req: Request, res: Response) => {
   const { id } = req.params;
   const { completed } = req.body;
@@ -41,7 +41,7 @@ export const updateTodo = (req: Request, res: Response) => {
   res.json(todo);
 };
 
-// Удалить задачу
+
 export const deleteTodo = (req: Request, res: Response) => {
   const { id } = req.params;
 
